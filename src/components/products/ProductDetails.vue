@@ -1,17 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
-
-const product = ref({
-  id: 1,
-  name: 'Cozy Sneakers',
-  description: 'High-quality sneakers that go with everything you wear.',
-  image:
-    'https://www.samedelman.ca/blob/product-images/79910/ec/01/01378/ec0101378_pair_feed1000.jpg',
-  badge: 'NEW',
-  price: 120,
-  discount: 20,
-  tags: ['Fashion', 'Casual', 'Sport'],
-})
+import { productsData } from '@/data'
+const product = ref(productsData[0])
 const { name, image, badge, description, discount, price, tags } = product.value
 
 const calculatedPrice = computed(() => {
