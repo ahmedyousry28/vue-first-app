@@ -1,11 +1,13 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
 const props = defineProps({
   product: {
     type: Object,
     required: true,
   },
 })
-const { image, name } = props.product
+const { image, name, id } = props.product
 </script>
 <template>
   <div class="card bg-base-100 w-60 h-80 shadow-sm">
@@ -15,7 +17,7 @@ const { image, name } = props.product
     <div class="card-body justify-end">
       <h2 class="card-title">{{ name }}</h2>
       <div class="card-actions justify-end">
-        <button class="btn btn-primary">view Details</button>
+        <RouterLink :to="`/products/${id}`" class="btn btn-primary">View More</RouterLink>
       </div>
     </div>
   </div>

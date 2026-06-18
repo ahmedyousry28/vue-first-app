@@ -1,3 +1,11 @@
+<script setup>
+import { RouterLink } from 'vue-router'
+
+const navLinks = [
+  { title: 'Home', to: '/' },
+  { title: 'About', to: '/about' },
+]
+</script>
 <template>
   <div class="navbar bg-base-100 shadow-sm">
     <div class="navbar-start">
@@ -22,9 +30,9 @@
           tabindex="-1"
           class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
         >
-          <li><a>Homepage</a></li>
-          <li><a>Portfolio</a></li>
-          <li><a>About</a></li>
+          <li v-for="link in navLinks">
+            <RouterLink :to="link.to">{{ link.title }}</RouterLink>
+          </li>
         </ul>
       </div>
     </div>
