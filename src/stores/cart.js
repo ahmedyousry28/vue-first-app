@@ -30,7 +30,6 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   const clearCart = () => {
-    // items.value.splice(0, items.value.length)
     items.value = []
   }
 
