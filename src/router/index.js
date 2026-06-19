@@ -16,6 +16,10 @@ const routes = [
     component: () => import('@/views/AboutView.vue'),
   },
   {
+    path: '/cart',
+    component: () => import('@/views/CartView.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     component: () => import('@/views/NotFoundView.vue'),
   },

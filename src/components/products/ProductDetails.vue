@@ -1,5 +1,8 @@
 <script setup>
+import { useProductsStore } from '@/stores/product'
+import { useCartStore } from '@/stores/cart'
 import { computed, toRefs } from 'vue'
+import { ShoppingCartIcon } from '@heroicons/vue/16/solid'
 const props = defineProps({
   product: {
     type: Object,
@@ -8,6 +11,10 @@ const props = defineProps({
 })
 // const { name, image, badge, description, discount, price, tags, stock } = toRefs(props.product)
 // console.log(name.value)
+const productsStore = useProductsStore()
+const { handleBuy } = productsStore
+const cart = useCartStore()
+const { addToCart } = cart
 
 const calculatedPrice = computed(() => {
   return ((100 - props.product.discount) / 100) * props.product.price
@@ -16,7 +23,7 @@ const isInStock = computed(() => props.product.stock > 0)
 defineEmits(['buy'])
 </script>
 <template>
-  <div class="card lg:card-side bg-base-100 shadow-sm">
+  <div class="card lg:card-side bg-base-100 shadow-sm relative">
     <figure class="w-80 relative h-80">
       <span
         class="bg-red-500 text-white absolute top-2 left-2 p-2 rounded-full w-fit h-fit"
@@ -25,6 +32,13 @@ defineEmits(['buy'])
       >
       <img :src="product.image" :alt="product.name" class="object-cover" />
     </figure>
+    <button
+      v-if="isInStock"
+      @click="addToCart(product)"
+      class="w-8 p-1 absolute top-2 right-2 btn btn-sm btn-circle"
+    >
+      <ShoppingCartIcon />
+    </button>
     <div class="card-body">
       <h2 class="card-title text-3xl">{{ product.name }}</h2>
       <p class="grow-0 text-[#757575]">{{ product.description }}</p>
@@ -42,7 +56,7 @@ defineEmits(['buy'])
           available <span class="text-xl font-bold">{{ props.product.stock }}</span> in our store
         </span>
         <span v-else class="text-base text-red-500"> Out of stock </span>
-        <button :disabled="!isInStock" class="btn btn-primary" @click="$emit('buy', product.id)">
+        <button :disabled="!isInStock" class="btn btn-primary" @click="handleBuy(product.id)">
           Buy Now
         </button>
       </div>
